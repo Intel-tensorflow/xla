@@ -823,7 +823,10 @@ xla_test(
         "oneapi-only",
     ],
     deps = [
+        ":sycl_matmul_utils",
         "//xla:error_spec",
+        "//xla:xla_data_proto_cc",
+        "//xla/service/gpu:matmul_utils",
         "//xla/stream_executor:blas",
         "//xla/stream_executor:device_address",
         "//xla/stream_executor:platform",
@@ -834,6 +837,7 @@ xla_test(
         "//xla/tests:hlo_pjrt_interpreter_reference_mixin",
         "//xla/tests:hlo_test_base",
         "//xla/tests:xla_internal_test_main",
+        "//xla/tsl/mkl:onednn",
         "@com_google_absl//absl/container:flat_hash_map",
         "@com_google_absl//absl/log",
         "@com_google_absl//absl/status",

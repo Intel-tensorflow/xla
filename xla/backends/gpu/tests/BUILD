@@ -13,6 +13,7 @@ load(
     "AMD_GPU_DEFAULT_BACKENDS",
     "GPU_BACKENDS",
     "GPU_DEFAULT_BACKENDS",
+    "INTEL_GPU_ANY_BACKEND",
     "INTEL_GPU_DEFAULT_BACKENDS",
     "NVIDIA_GPU_ANY_BACKEND",
     "NVIDIA_GPU_BACKENDS",
@@ -2184,6 +2185,7 @@ xla_test(
         "h100",
         "b200",
         AMD_GPU_ANY_BACKEND,
+        INTEL_GPU_ANY_BACKEND,
     ],
     tags = ["no_mac"],
     deps = [
