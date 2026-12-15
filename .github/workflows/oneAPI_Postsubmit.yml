@@ -21,16 +21,16 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - agramesh/ci_fix
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'main' }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'push' }}
+  cancel-in-progress: false
 
 jobs:
   Tests:
     name: XLA Linux X86 GPU ONEAPI POSTSUBMIT
-    runs-on: linux-x64-battlemage-256-1gpu-intel
+    runs-on: emr4148-tmp
     container: 
       image: us-docker.pkg.dev/ml-oss-artifacts-published/ml-public-container/ml-build:latest  # zizmor: ignore[unpinned-images]
       options: --device=/dev/dri
